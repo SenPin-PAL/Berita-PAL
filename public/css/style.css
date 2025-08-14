@@ -1,0 +1,562 @@
+
+
+/* 1. Pengaturan Variabel & Font Global */
+:root {
+    --bg-dark: #0d1a2e; /* Biru sangat gelap untuk background utama */
+    --bg-card: #1a283e; /* Sedikit lebih terang untuk kartu/konten */
+    --text-light: #f0f4f8; /* Putih keabuan untuk teks utama */
+    --text-muted: #a0aec0; /* Abu-abu untuk meta data/teks sekunder */
+    --accent-color: #e8491d; /* Oranye kemerahan sebagai aksen */
+    --border-color: #2d3748;
+}
+
+/* Import font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif; /* Font utama yang bersih */
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif; /* Font dengan karakter untuk judul */
+    font-weight: 700;
+    color: #ffffff;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. Header & Navigasi */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background: transparent;
+    transition: background-color 0.4s ease;
+}
+
+/* Style header ketika di-scroll */
+.site-header.scrolled {
+    position: fixed;
+    background-color: rgba(13, 26, 46, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+.logo:hover {
+    opacity: 1;
+}
+
+nav a {
+    margin-left: 25px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* 3. Hero Section (Bagian Baru) */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 60vh; /* Tinggi 60% dari viewport */
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1553028826-f4804a6dba3b?q=80&w=2070&auto=format&fit=crop'); /* Gambar placeholder, bisa diganti */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 26, 46, 0.6); /* Overlay gelap agar teks terbaca */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin: 0;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* 4. Konten Utama & Daftar Berita */
+main {
+    padding: 60px 0;
+    background-color: var(--bg-dark);
+    position: relative;
+    z-index: 5;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.post-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.post-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+}
+
+.post-card a {
+    display: block;
+    color: inherit;
+}
+.post-card a:hover {
+    opacity: 1;
+}
+
+.post-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.post-card-content {
+    padding: 25px;
+}
+
+.post-card-title {
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.post-card-content p {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+}
+
+.read-more {
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* 5. Halaman Detail Artikel */
+.article-container {
+    max-width: 780px;
+}
+
+.post-full {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+@media (min-width: 768px) {
+    .post-full {
+        padding: 50px;
+    }
+}
+
+.post-full-title {
+    font-size: 2.8rem;
+    line-height: 1.2;
+}
+
+.post-full-meta {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.post-full-image {
+    margin: 30px 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.post-full-content {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.back-link-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* 6. Footer */
+.site-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 0;
+    margin-top: 40px;
+}
+/* 6. Footer (Styling yang Diperbarui & Ditambahkan) */
+.site-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 50px 0 20px; /* Menambah padding atas */
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr; /* Default 1 kolom untuk mobile */
+    gap: 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        grid-template-columns: repeat(3, 1fr); /* 3 kolom untuk desktop */
+        text-align: left;
+    }
+}
+
+.footer-column h4 {
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-column p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul a {
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.footer-column ul a:hover {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* Styling untuk link login tersembunyi */
+.admin-login-link {
+    color: inherit; /* Mewarisi warna teks normal */
+    text-decoration: none; /* Menghilangkan garis bawah */
+}
+
+.admin-login-link:hover {
+    color: var(--accent-color); /* Berubah warna saat di-hover agar admin tahu itu link */
+    opacity: 1;
+}
+/* 10. News Grid Page Styling */
+.news-grid-container {
+    max-width: 1400px; /* Container lebih lebar */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.news-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+.news-card a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.news-card-image-container {
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    position: relative;
+    overflow: hidden;
+}
+
+.news-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.news-card:hover .news-card-image {
+    transform: scale(1.05);
+}
+
+.news-card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card-title {
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+.news-card-meta {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* 11. Pagination Styling */
+.pagination-container {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+.pagination li a, .pagination li span {
+    padding: 10px 15px;
+    margin: 0 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-light);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.pagination li.active span {
+    background-color: var(--accent-color);
+    color: #fff;
+    border-color: var(--accent-color);
+    cursor: default;
+}
+.pagination li a:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+    opacity: 1;
+}
+.pagination li.disabled span {
+    color: #6c757d;
+    background-color: transparent;
+    border-color: var(--border-color);
+    cursor: not-allowed;
+}
+/* 12. Announcement Page Styling */
+.announcement-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.announcement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.poster-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    aspect-ratio: 2 / 3; /* Menjaga rasio poster */
+}
+
+.poster-card:hover {
+    transform: scale(1.03);
+}
+
+.poster-card a {
+    display: block;
+    height: 100%;
+}
+
+.poster-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poster-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+    padding: 40px 20px 20px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.poster-card-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+.magazine-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.magazine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    justify-content: center;
+}
+
+.magazine-card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magazine-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+}
+
+.magazine-card a {
+    display: block;
+    text-decoration: none;
+}
+
+.magazine-card-image {
+    width: 100%;
+    aspect-ratio: 4 / 5.5; /* Menjaga rasio sampul majalah */
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.magazine-card-content {
+    padding: 20px;
+}
+
+.magazine-card-title {
+    color: var(--text-light);
+    font-size: 1.25rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.magazine-card-link {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+    word-break: break-all;
+}
